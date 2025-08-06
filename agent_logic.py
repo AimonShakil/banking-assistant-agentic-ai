@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv,find_dotenv
-from agents import Agent, function_tool, RunContextWrapper, set_tracing_disabled
+from agents import Agent, function_tool, RunContextWrapper, set_tracing_disabled, OpenAIChatCompletionsModel
 from openai import AsyncOpenAI
 from pydantic import BaseModel
 
@@ -74,7 +74,7 @@ async def fallback_senior_consultant(context: UserContext, input:str) -> str:
 
 banking_agent = Agent(
     name="BankingAssistant",
-    instructions="You're a tier based financial agent. Use tools based on the user's plan and region. Offer fallbacks when needed."
+    instructions="You're a tier based financial agent. Use tools based on the user's plan and region. Offer fallbacks when needed.",
     model=OpenAIChatCompletionsModel(model="gemini-2.0-flash", openai_client=client),
     tools=[give_investment_advice, senior_consultant_response]
 )
